@@ -22,17 +22,37 @@
 
 // Write a function that returns the largest number in an array
 
-let arr = [3, 6, 12, 37, 48, 29, 54, 78, 100, 33, 47];
-let largest = -Infinity;
+let arr = [3, 6, 12, 37, 48, 29, 54, 78, 78, 33, 47];
+// let largest = -Infinity;
 
-function findLargest(arr){
+// function findLargest(arr){
+//     for (let i = 0; i < arr.length; i++){
+//         if(arr[i] > largest){
+//             largest = arr[i];
+//         }
+//     }
+//     return largest 
+// }
+
+// console.log(findLargest(arr));
+
+// Find Second largest
+
+function findSecondLargest(arr){
+    let firstLargest = -Infinity
+    let secondLargest = -Infinity
+   if(arr.length < 2 ) return "There are not enough element to check second"
     for (let i = 0; i < arr.length; i++){
-        if(arr[i] > largest){
-            largest = arr[i];
+        if(arr[i] > firstLargest){
+            secondLargest = firstLargest;
+            firstLargest = arr[i];
+        } else
+        if (arr[i] > secondLargest && arr[i] != firstLargest){
+            secondLargest = arr[i];
         }
     }
-    return largest 
+
+    return secondLargest;
 }
 
-console.log(findLargest(arr));
-
+console.log(findSecondLargest(arr))
